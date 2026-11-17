@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Stand-in for curl in the tests: answers like a FRITZ!Box from the files in $FAKE_BOX.
+# tr64desc.xml answers with exit status $FAKE_REACHABLE (0 = box reachable);
+# port mapping N is $FAKE_BOX/N.xml, a missing file is the box's "no such entry".
+url="" body=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -d) body=$2; shift 2 ;;
+    -m|-H|-o) shift 2 ;;
+    http*) url=$1; shift ;;
+    *) shift ;;
+  esac
+done
+case "$url" in
+  */tr64desc.xml) exit "${FAKE_REACHABLE:-0}" ;;
+esac
+i=$(echo "$body" | grep -oE '<NewPortMappingIndex>[0-9]+' | cut -d'>' -f2)
+if [ -f "$FAKE_BOX/$i.xml" ]; then cat "$FAKE_BOX/$i.xml"; else echo '<s:Fault>SpecifiedArrayIndexInvalid</s:Fault>'; fi
