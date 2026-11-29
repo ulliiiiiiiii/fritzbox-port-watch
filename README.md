@@ -1,10 +1,12 @@
 # fritzbox-port-watch
 
-With UPnP, any device on a home network can open a port to the internet for itself, without asking.
-Game consoles do it on purpose; malware does it just as happily. This script watches the port
-forwardings of a FRITZ!Box and reports every change.
+fritzbox-port-watch helps home network owners track changes to the port forwardings their FRITZ!Box
+reports over UPnP. It logs changes and can send notifications.
 
-It asks the box over UPnP, the same interface the devices use, remembers the list and compares it on
+With UPnP, any device on a home network can open a port to the internet for itself, without asking.
+Game consoles do it on purpose; malware does it just as happily.
+
+The script asks the box over UPnP, the same interface the devices use, remembers the list and compares it on
 every run. It needs no root and no password, and it changes nothing on the box. While the box cannot
 be reached it stays quiet instead of raising false alarms.
 
