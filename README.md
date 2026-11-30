@@ -18,6 +18,8 @@ be reached it stays quiet instead of raising false alarms.
 ## Usage
 
 ```sh
+git clone https://github.com/ulliiiiiiiii/fritzbox-port-watch
+cd fritzbox-port-watch
 ./fritzbox-port-watch.sh
 ```
 
